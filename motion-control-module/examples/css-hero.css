@@ -1,0 +1,16 @@
+.hero {
+  --hero-motion-x: 0.5;
+  --hero-motion-y: 0.5;
+  --hero-motion-yaw: 0;
+  --hero-motion-detected: 0;
+
+  background-position:
+    calc(50% + (var(--hero-motion-x) - 0.5) * 20%)
+    calc(50% + (var(--hero-motion-y) - 0.5) * 12%);
+}
+
+.hero__artwork {
+  transform:
+    translateX(calc((var(--hero-motion-x) - 0.5) * 3rem))
+    rotateY(calc(var(--hero-motion-yaw) * 18deg));
+}

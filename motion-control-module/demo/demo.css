@@ -1,0 +1,104 @@
+:root {
+  color: #17322a;
+  background: #f4f1e9;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.motion-demo {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.motion-demo__eyebrow {
+  color: #087653;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.motion-demo h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 7vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.motion-demo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.motion-demo__grid > div {
+  min-width: 0;
+}
+
+.motion-control-preview,
+.motion-demo__stage {
+  border-radius: 1rem;
+}
+
+.motion-control-panel {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.motion-demo__stage {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid #bed3cb;
+  background:
+    linear-gradient(90deg, #d9e4df 1px, transparent 1px),
+    linear-gradient(#d9e4df 1px, transparent 1px),
+    #e9f0ec;
+  background-size: 32px 32px;
+}
+
+.motion-demo__object {
+  position: absolute;
+  width: 5rem;
+  height: 5rem;
+  top: calc(50% - 2.5rem);
+  left: calc(50% - 2.5rem);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #dffff2, #22c890 45%, #087653);
+  box-shadow: 0 1.2rem 2.5rem rgb(8 118 83 / 0.25);
+  transform: translateX(var(--motion-demo-x, 0px));
+}
+
+.motion-demo__telemetry {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.motion-demo__telemetry > div {
+  padding: 0.8rem;
+  border: 1px solid #d2ddd8;
+  border-radius: 0.7rem;
+  background: #fffdf8;
+}
+
+.motion-demo__telemetry dt {
+  color: #6a7772;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.motion-demo__telemetry dd {
+  margin: 0.25rem 0 0;
+  font-family: ui-monospace, monospace;
+}
+
+@media (max-width: 760px) {
+  .motion-demo__grid { grid-template-columns: 1fr; }
+  .motion-demo__telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+**/node_modules/
+motion-control-module/demo-dist/
+.release-output/
+output/
+playwright-report/
+test-results/

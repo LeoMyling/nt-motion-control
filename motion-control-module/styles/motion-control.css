@@ -1,0 +1,59 @@
+/* Optional preview and mode-panel styles. All selectors are module-namespaced. */
+.motion-control-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #101414;
+}
+
+.motion-control-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.motion-control-video[data-motion-control-mirror="true"] {
+  transform: scaleX(-1);
+}
+
+.motion-control-video--internal {
+  display: none;
+}
+
+.motion-control-panel {
+  display: inline-grid;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 0.7rem;
+  color: #f7f7f7;
+  background: #151818;
+  font: 600 0.75rem/1.2 system-ui, sans-serif;
+}
+
+.motion-control-panel__modes {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.motion-control-panel__button {
+  min-height: 2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.motion-control-panel__button[aria-pressed="true"] {
+  color: #151818;
+  background: #f7f7f7;
+}
+
+.motion-control-panel__status {
+  max-width: 24rem;
+  opacity: 0.78;
+}

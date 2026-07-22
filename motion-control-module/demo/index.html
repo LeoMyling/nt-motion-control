@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Motion Control Module Demo</title>
+  </head>
+  <body>
+    <main class="motion-demo">
+      <header>
+        <p class="motion-demo__eyebrow">Standalone MediaPipe input</p>
+        <h1>Motion control module</h1>
+        <p>Pinch and move horizontally in Hand mode, or move your face in Face mode.</p>
+      </header>
+
+      <section class="motion-demo__grid">
+        <div>
+          <div class="motion-control-preview">
+            <video class="motion-control-video" data-demo-video></video>
+          </div>
+          <div data-mode-panel></div>
+        </div>
+
+        <div class="motion-demo__stage" data-stage>
+          <div class="motion-demo__object" data-object></div>
+        </div>
+      </section>
+
+      <dl class="motion-demo__telemetry">
+        <div><dt>Mode</dt><dd data-mode>off</dd></div>
+        <div><dt>Detected</dt><dd data-detected>no</dd></div>
+        <div><dt>X / Y</dt><dd data-position>0.50 / 0.50</dd></div>
+        <div><dt>Yaw</dt><dd data-yaw>—</dd></div>
+        <div><dt>Pinch</dt><dd data-pinch>no</dd></div>
+        <div><dt>Drag delta</dt><dd data-delta>0.000</dd></div>
+      </dl>
+    </main>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
