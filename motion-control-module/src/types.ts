@@ -39,10 +39,13 @@ export type MotionControlStatus = {
 export type MotionControlOptions = {
   /** Supply a video to show a preview; otherwise an internal hidden video is used. */
   video?: HTMLVideoElement;
-  /** Base public URL containing models/ and wasm/. Default: /motion-control */
+  /** Base public URL containing bundled MediaPipe model and WASM assets. */
   assetBaseUrl?: string;
+  /** Public URL containing Google MediaPipe Tasks Vision WASM files. */
   wasmPath?: string;
+  /** Public URL for the Google MediaPipe Hand Landmarker model. */
   handModelPath?: string;
+  /** Public URL for the Google MediaPipe Face Landmarker model. */
   faceModelPath?: string;
   /** Mirror horizontal controls to match a selfie preview. Default: true. */
   mirrorX?: boolean;
@@ -68,7 +71,7 @@ export type MotionControlOptions = {
   maxHorizontalDragDelta?: number;
   onUpdate?: (update: MotionControlUpdate) => void;
   onStatus?: (status: MotionControlStatus) => void;
-  /** @internal Enables deterministic lifecycle tests and custom vision backends. */
+  /** @internal Enables lifecycle tests and host-supplied runtime implementations. */
   runtimeFactory?: MotionRuntimeFactory;
 };
 

@@ -12,4 +12,4 @@ export function connectMotionToCustomAnimation(
   return connectMotionCallback(motion, applyMotion);
 }
 
-// Call the returned function during destination teardown; do not edit tracker internals.
+// Call the returned function during teardown; do not edit NT Motion Control internals.

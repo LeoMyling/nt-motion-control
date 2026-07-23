@@ -17,6 +17,14 @@ credentials, or unrelated project files.
 
 ## Privacy model
 
-Motion processing runs locally in the browser. The module contains no upload,
-analytics, or telemetry path. Its expected network requests are limited to the
-model and WASM URLs configured by the host website.
+With the default runtime, Google MediaPipe Tasks Vision processes camera frames
+locally in the browser. NT Motion Control's original code does not upload or
+store camera frames and adds no analytics or telemetry. The browser fetches the
+model and WASM assets from URLs configured by the host website.
+
+Google states that MediaPipe Tasks APIs may send performance and utilization
+metrics. Review the
+[MediaPipe Privacy Notice](https://github.com/google-ai-edge/mediapipe#privacy-notice)
+and provide any disclosure or consent required for your deployment. Host-site
+code, alternate runtime implementations, and other dependencies remain outside
+NT Motion Control's privacy boundary.

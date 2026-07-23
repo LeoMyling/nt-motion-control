@@ -17,7 +17,7 @@ async function sha256(url: URL) {
   return createHash("sha256").update(await readFile(url)).digest("hex");
 }
 
-test("both local models and all version-matched MediaPipe WASM assets are included", async () => {
+test("bundled Google MediaPipe models and version-matched WASM are included", async () => {
   const hand = new URL("assets/models/hand_landmarker.task", moduleRoot);
   const face = new URL("assets/models/face_landmarker.task", moduleRoot);
   assert.ok((await stat(hand)).size > 7_000_000);
