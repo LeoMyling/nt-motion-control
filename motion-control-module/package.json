@@ -1,6 +1,7 @@
 {
   "name": "motion-control-module",
   "version": "1.0.0",
+  "description": "Original browser interaction and integration layer built on Google MediaPipe Tasks Vision hand and face landmarks.",
   "private": true,
   "license": "MIT",
   "repository": {

@@ -70,10 +70,10 @@ for (const file of moduleFiles) {
 const sourcePackage = JSON.parse(
   await readFile(join(moduleSource, "package.json"), "utf8"),
 );
-const customerPackage = {
+const releasePackage = {
   name: sourcePackage.name,
   version: sourcePackage.version,
-  description: "Framework-neutral local hand and face motion controls for websites.",
+  description: sourcePackage.description,
   private: true,
   type: sourcePackage.type,
   engines: sourcePackage.engines,
@@ -93,13 +93,25 @@ const customerPackage = {
 };
 await writeFile(
   join(moduleTarget, "package.json"),
-  `${JSON.stringify(customerPackage, null, 2)}\n`,
+  `${JSON.stringify(releasePackage, null, 2)}\n`,
 );
 
 await writeFile(join(releaseRoot, "README.md"), `# NT Motion Control v1.0 — Quick Start
 
-This download contains the copy-ready Motion Control module. It keeps webcam
-processing local to the browser and does not start a camera when imported.
+This download contains NT Motion Control, an original browser interaction and
+integration layer built on Google MediaPipe Tasks Vision.
+
+Google MediaPipe provides the Hand and Face Landmarker runtime and pre-trained
+models that produce landmarks. NT Motion Control turns those landmarks into
+site controls and provides the camera/mode lifecycle, face-neutral calibration,
+smoothing, dead zones, pinch/grab/drag/release state, loss handling, adapters,
+packaging, examples, and integration workflow.
+
+Camera frames are processed locally in the browser. NT Motion Control's
+original code does not upload or store camera frames and adds no analytics or
+telemetry. Google states that MediaPipe Tasks APIs may send performance and
+utilization metrics; review the MediaPipe Privacy Notice:
+https://github.com/google-ai-edge/mediapipe#privacy-notice
 
 ## Install
 
@@ -111,7 +123,8 @@ processing local to the browser and does not start a camera when imported.
    npm install @mediapipe/tasks-vision@0.10.35
    \`\`\`
 
-3. Copy the local models and WASM files into the site's public directory:
+3. Copy the bundled Google MediaPipe Landmarker models and version-matched WASM
+   files into the site's public directory:
 
    \`\`\`bash
    node motion-control-module/scripts/copy-assets.mjs
@@ -136,9 +149,20 @@ website builder.
 
 ## Included
 
-Source, built ESM, TypeScript declarations, source maps, Hand and Face models,
-MediaPipe 0.10.35 WASM assets, adapters, examples, styles, asset-copy tooling,
-documentation, MIT license, and third-party attribution.
+- Original NT Motion Control source, built ESM, TypeScript declarations,
+  source maps, adapters, examples, styles, asset-copy tooling, and
+  documentation.
+- Bundled Google MediaPipe Hand and Face Landmarker model files and
+  version-matched MediaPipe 0.10.35 WASM assets.
+
+## Licensing
+
+- Original NT Motion Control code and documentation: MIT License.
+- \`@mediapipe/tasks-vision\`, bundled MediaPipe WASM copies, and bundled
+  Hand/Face Landmarker models: Apache License 2.0.
+
+See \`motion-control-module/THIRD_PARTY_NOTICES.md\` for exact source URLs,
+SHA-256 provenance, and license details.
 `);
 
 const packageFiles = (await walk(releaseRoot))
@@ -183,7 +207,7 @@ if (zip.status !== 0) {
 const zipHash = await sha256(zipPath);
 await writeFile(checksumPath, `${zipHash}  ${zipName}\n`);
 
-console.log(`Customer directory: ${releaseRoot}`);
+console.log(`Release directory: ${releaseRoot}`);
 console.log(`ZIP: ${zipPath}`);
 console.log(`SHA-256: ${zipHash}`);
 console.log(`Checksum: ${checksumPath}`);

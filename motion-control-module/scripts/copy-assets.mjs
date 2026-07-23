@@ -11,4 +11,6 @@ const destination = resolve(
 await mkdir(destination, { recursive: true });
 await cp(source, destination, { recursive: true, force: true });
 
-console.log(`Copied motion-control models and WASM to ${destination}`);
+console.log(
+  `Copied bundled Google MediaPipe Landmarker models and Tasks Vision WASM assets to ${destination}`,
+);

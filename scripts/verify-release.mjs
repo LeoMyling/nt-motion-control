@@ -84,11 +84,48 @@ for (const path of files) {
 }
 
 const packageJson = JSON.parse(await readFile(join(moduleRoot, "package.json"), "utf8"));
+const sourcePackageJson = JSON.parse(
+  await readFile(join(repoRoot, "motion-control-module", "package.json"), "utf8"),
+);
 assert.equal(packageJson.version, "1.0.0");
 assert.equal(packageJson.license, "MIT");
+assert.equal(packageJson.description, sourcePackageJson.description);
 assert.equal(packageJson.dependencies["@mediapipe/tasks-vision"], "0.10.35");
 assert.equal(packageJson.main, "./dist/index.js");
 assert.equal(packageJson.types, "./dist/index.d.ts");
+
+const quickStart = await readFile(join(releaseRoot, "README.md"), "utf8");
+const moduleReadme = await readFile(join(moduleRoot, "README.md"), "utf8");
+const thirdPartyNotices = await readFile(
+  join(moduleRoot, "THIRD_PARTY_NOTICES.md"),
+  "utf8",
+);
+const publicDocumentation = [quickStart, moduleReadme, thirdPartyNotices]
+  .join("\n");
+
+assert.match(quickStart, /original browser interaction and\s+integration layer/i);
+assert.match(quickStart, /Google MediaPipe provides the Hand and Face Landmarker/i);
+assert.match(moduleReadme, /Google MediaPipe Tasks Vision provides/);
+assert.match(moduleReadme, /NT Motion Control provides/);
+assert.match(thirdPartyNotices, /## npm runtime dependency/);
+assert.match(thirdPartyNotices, /## Bundled MediaPipe WASM assets/);
+assert.match(thirdPartyNotices, /## Bundled MediaPipe models/);
+assert.match(thirdPartyNotices, /Apache\s+License 2\.0/);
+assert.match(thirdPartyNotices, /hand_landmarker\/float16\/1\/hand_landmarker\.task/);
+assert.match(thirdPartyNotices, /face_landmarker\/float16\/1\/face_landmarker\.task/);
+assert.doesNotMatch(publicDocumentation, /no upload,\s*analytics,\s*or telemetry path/i);
+assert.doesNotMatch(publicDocumentation, /motion-control models/i);
+
+const expectedModelHashes = {
+  "hand_landmarker.task":
+    "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "face_landmarker.task":
+    "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+};
+for (const [file, expectedHash] of Object.entries(expectedModelHashes)) {
+  assert.equal(await sha256(join(moduleRoot, "assets", "models", file)), expectedHash);
+  assert.match(thirdPartyNotices, new RegExp(expectedHash));
+}
 
 const manifestLines = (await readFile(join(releaseRoot, "MANIFEST.sha256"), "utf8"))
   .trim()
