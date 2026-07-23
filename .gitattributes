@@ -6,4 +6,5 @@
 *.jpeg binary
 *.gif binary
 *.zip binary
+*.pdf binary
 motion-control-module/assets/wasm/*.js -whitespace

@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LeoMyling/nt-motion-control.git"
+    "url": "git+https://github.com/NTbuild/nt-motion-control.git"
   },
-  "homepage": "https://github.com/LeoMyling/nt-motion-control#readme",
+  "homepage": "https://github.com/NTbuild/nt-motion-control#readme",
   "bugs": {
-    "url": "https://github.com/LeoMyling/nt-motion-control/issues"
+    "url": "https://github.com/NTbuild/nt-motion-control/issues"
   },
   "type": "module",
   "engines": {
