@@ -9,7 +9,7 @@ Security fixes are provided for the latest release.
 Please do not open a public issue for a suspected vulnerability. Use GitHub's
 private vulnerability reporting for this repository:
 
-https://github.com/LeoMyling/nt-motion-control/security/advisories/new
+https://github.com/NTbuild/nt-motion-control/security/advisories/new
 
 Include the affected version, browser/platform, reproduction steps, impact,
 and any suggested mitigation. Avoid including camera captures, personal data,
