@@ -1,4 +1,5 @@
 import type { MotionControlUpdate } from "./types.js";
+import { clamp } from "./math.js";
 
 /** The small part of MotionControl required by every destination adapter. */
 export type MotionUpdateSource = {
@@ -217,8 +218,4 @@ function finiteDuration(value: number) {
 
 function clamp01(value: number) {
   return clamp(value, 0, 1);
-}
-
-function clamp(value: number, minimum: number, maximum: number) {
-  return Math.min(maximum, Math.max(minimum, value));
 }

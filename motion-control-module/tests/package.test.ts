@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { access, mkdtemp, readFile, readdir, stat } from "node:fs/promises";
+import { access, mkdtemp, readFile, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -50,24 +50,28 @@ test("bundled Google MediaPipe models and version-matched WASM are included", as
 
 test("asset-copy script produces the documented local URL tree", async () => {
   const temporaryRoot = await mkdtemp(join(tmpdir(), "motion-control-assets-"));
-  const destination = join(temporaryRoot, "public", "motion-control");
-  await execFileAsync(process.execPath, [
-    fileURLToPath(new URL("scripts/copy-assets.mjs", moduleRoot)),
-    destination,
-  ]);
-  assert.equal(
-    await sha256(pathToFileURL(join(destination, "models/hand_landmarker.task"))),
-    await sha256(new URL("assets/models/hand_landmarker.task", moduleRoot)),
-  );
-  assert.equal(
-    await sha256(pathToFileURL(join(destination, "models/face_landmarker.task"))),
-    await sha256(new URL("assets/models/face_landmarker.task", moduleRoot)),
-  );
-  for (const file of await readdir(new URL("assets/wasm/", moduleRoot))) {
+  try {
+    const destination = join(temporaryRoot, "public", "motion-control");
+    await execFileAsync(process.execPath, [
+      fileURLToPath(new URL("scripts/copy-assets.mjs", moduleRoot)),
+      destination,
+    ]);
     assert.equal(
-      await sha256(pathToFileURL(join(destination, "wasm", file))),
-      await sha256(new URL(`assets/wasm/${file}`, moduleRoot)),
+      await sha256(pathToFileURL(join(destination, "models/hand_landmarker.task"))),
+      await sha256(new URL("assets/models/hand_landmarker.task", moduleRoot)),
     );
+    assert.equal(
+      await sha256(pathToFileURL(join(destination, "models/face_landmarker.task"))),
+      await sha256(new URL("assets/models/face_landmarker.task", moduleRoot)),
+    );
+    for (const file of await readdir(new URL("assets/wasm/", moduleRoot))) {
+      assert.equal(
+        await sha256(pathToFileURL(join(destination, "wasm", file))),
+        await sha256(new URL(`assets/wasm/${file}`, moduleRoot)),
+      );
+    }
+  } finally {
+    await rm(temporaryRoot, { recursive: true, force: true });
   }
 });
 

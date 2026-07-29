@@ -826,10 +826,10 @@ function R(e, t, n = {}) {
 	});
 }
 function z(e, t, n = {}) {
-	let r = n.handSensitivity ?? 1, i = n.faceStart ?? 0, a = n.faceEnd ?? 1;
+	let i = n.handSensitivity ?? 1, a = n.faceStart ?? 0, o = n.faceEnd ?? 1;
 	return e.onUpdate((e) => {
 		let n = K(t.duration);
-		n !== null && (e.mode === "hand" && e.horizontalDragDelta !== 0 && (t.currentTime = J(t.currentTime + e.horizontalDragDelta * n * r, 0, n)), e.mode === "face" && e.faceDetected && (t.currentTime = J((i + (a - i) * q(e.x)) * n, 0, n)));
+		n !== null && (e.mode === "hand" && e.horizontalDragDelta !== 0 && (t.currentTime = r(t.currentTime + e.horizontalDragDelta * n * i, 0, n)), e.mode === "face" && e.faceDetected && (t.currentTime = r((a + (o - a) * q(e.x)) * n, 0, n)));
 	});
 }
 var B = {
@@ -876,14 +876,11 @@ function K(e) {
 	return Number.isFinite(e) && e > 0 ? e : null;
 }
 function q(e) {
-	return J(e, 0, 1);
-}
-function J(e, t, n) {
-	return Math.min(n, Math.max(t, e));
+	return r(e, 0, 1);
 }
 //#endregion
 //#region src/ui.ts
-function Y(e, t = document.body) {
+function J(e, t = document.body) {
 	let n = document.createElement("div");
 	n.className = "motion-control-panel", n.setAttribute("aria-label", "Camera motion control");
 	let r = document.createElement("div");
@@ -914,6 +911,6 @@ function Y(e, t = document.body) {
 	};
 }
 //#endregion
-export { j as INITIAL_MOTION_CONTROL_UPDATE, L as MotionControl, C as analyzeFace, y as analyzeHand, R as connectCarousel, V as connectCssVariables, W as connectMotionCallback, U as connectThreeCallback, H as connectThreeObject, z as connectVideoScrubbing, o as idleHandDrag, Y as mountMotionControlPanel, c as updateFaceControl, s as updateHandInteraction };
+export { j as INITIAL_MOTION_CONTROL_UPDATE, L as MotionControl, C as analyzeFace, y as analyzeHand, R as connectCarousel, V as connectCssVariables, W as connectMotionCallback, U as connectThreeCallback, H as connectThreeObject, z as connectVideoScrubbing, o as idleHandDrag, J as mountMotionControlPanel, c as updateFaceControl, s as updateHandInteraction };
 
 //# sourceMappingURL=index.js.map
