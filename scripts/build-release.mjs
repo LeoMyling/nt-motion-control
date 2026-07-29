@@ -165,15 +165,13 @@ See \`motion-control-module/THIRD_PARTY_NOTICES.md\` for exact source URLs,
 SHA-256 provenance, and license details.
 `);
 
-const packageFiles = (await walk(releaseRoot))
-  .filter(async (path) => (await stat(path)).isFile());
-const actualPackageFiles = [];
-for (const path of packageFiles) {
-  if ((await stat(path)).isFile()) actualPackageFiles.push(path);
+const packageFiles = [];
+for (const path of await walk(releaseRoot)) {
+  if ((await stat(path)).isFile()) packageFiles.push(path);
 }
-actualPackageFiles.sort((a, b) => a.localeCompare(b));
+packageFiles.sort((a, b) => a.localeCompare(b));
 const manifestLines = [];
-for (const path of actualPackageFiles) {
+for (const path of packageFiles) {
   manifestLines.push(`${await sha256(path)}  ${relative(releaseRoot, path)}`);
 }
 await writeFile(
@@ -186,10 +184,8 @@ for (const path of releasePaths) {
   await utimes(path, normalizedTime, normalizedTime);
 }
 
-const zipEntries = (await walk(releaseRoot))
-  .filter((path) => !path.endsWith("/"));
 const zipFiles = [];
-for (const path of zipEntries) {
+for (const path of await walk(releaseRoot)) {
   if ((await stat(path)).isFile()) {
     zipFiles.push(relative(outputRoot, path));
   }
